@@ -427,7 +427,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 0b0ac37a4c54d564cb700022871e23d5, type: 3}
+  m_Sprite: {fileID: 21300000, guid: bcc658d759f24db4c9b5661a1f4ebe02, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -467,7 +467,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &5253035837161201175
 RectTransform:
   m_ObjectHideFlags: 0
@@ -591,7 +591,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 0b0ac37a4c54d564cb700022871e23d5, type: 3}
+  m_Sprite: {fileID: 21300000, guid: bcc658d759f24db4c9b5661a1f4ebe02, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -1274,7 +1274,7 @@ MonoBehaviour:
   scaleanim: 0
   buttonn: {fileID: 8672015517274910354}
   spawner: {fileID: 0}
-  "\u0131ma": {fileID: 8672015517274910364}
+  ima: {fileID: 8482108809155841849}
   objType: 0
   freezeSelector: {fileID: 1504195046345021347}
 --- !u!114 &8672015517274910354

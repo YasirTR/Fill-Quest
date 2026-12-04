@@ -45,46 +45,52 @@ public class MainMenu : MonoBehaviour
         }
         else
         {
-            
-            long temp = Convert.ToInt64(PlayerPrefs.GetString("date"));
-           
-            DateTime lastExitTime = DateTime.FromBinary(temp);
-            TimeSpan timePassed = DateTime.Now - lastExitTime;
-            //int heartsToAdd = (int)(timePassed.TotalSeconds / 10);
-            energyTimesec = (int)timePassed.TotalSeconds;
-
-          
-            if (energyTimesec >= 12000 - (Energy * 600))
+            string dateStr = PlayerPrefs.GetString("date", "");
+            if (long.TryParse(dateStr, out long temp))
             {
-                Energy = 20;
-                energyTimeT.gameObject.SetActive(false);
-                energyTimesec = 0;
-                energyTimeMin = 10;
+                DateTime lastExitTime = DateTime.FromBinary(temp);
+                TimeSpan timePassed = DateTime.Now - lastExitTime;
+                //int heartsToAdd = (int)(timePassed.TotalSeconds / 10);
+                energyTimesec = (int)timePassed.TotalSeconds;
+
+                if (energyTimesec >= 12000 - (Energy * 600))
+                {
+                    Energy = 20;
+                    energyTimeT.gameObject.SetActive(false);
+                    energyTimesec = 0;
+                    energyTimeMin = 10;
+                }
+                else
+                {
+                    do
+                    {
+                        if (energyTimesec >= 59)
+                        {
+                            energyTimesec -= 59;
+                            energyTimeMin--;
+                        }
+                        if (energyTimeMin <= 0)
+                        {
+                            if (Energy < 20)
+                            {
+                                energyTimeMin = 9;
+                                Energy++;
+                            }
+                            else
+                            {
+                                Energy++;
+                                energyTimeT.gameObject.SetActive(false);
+                            }
+                        }
+                    }
+                    while (energyTimesec >= 59);
+                }
             }
             else
             {
-                do
-                {
-                    if (energyTimesec >= 59)
-                    {
-                        energyTimesec -= 59;
-                        energyTimeMin--;
-                    }
-                    if (energyTimeMin <= 0)
-                    {
-                        if (Energy < 20)
-                        {
-                            energyTimeMin = 9;
-                            Energy++;
-                        }
-                        else
-                        {
-                            Energy++;
-                            energyTimeT.gameObject.SetActive(false);
-                        }
-                    }
-                }
-                while (energyTimesec >= 59);
+                energyTimeMin = 9;
+                energyTimesec = 59;
+                PlayerPrefs.SetString("date", DateTime.Now.ToBinary().ToString());
             }
         }
         energyTimeT.text = (energyTimeMin + ":" + energyTimesec);
@@ -170,10 +176,10 @@ public class MainMenu : MonoBehaviour
 
         if (Input.GetKeyDown(KeyCode.Escape))
         {
-            Application.Quit();
             PlayerPrefs.SetString("date", DateTime.Now.ToBinary().ToString());
             PlayerPrefs.SetInt("energy", Energy);
-
+            PlayerPrefs.Save();
+            Application.Quit();
         }
     }
 
@@ -225,7 +231,7 @@ public class MainMenu : MonoBehaviour
         if (b == 0 && Energy>0)
         {
             Energy--;
-            PlayerPrefs.SetInt("energy", Energy-1);
+            PlayerPrefs.SetInt("energy", Energy);
             int a = PlayerPrefs.GetInt("lvl3");
           
             if (a <= 0)

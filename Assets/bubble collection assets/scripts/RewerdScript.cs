@@ -23,9 +23,9 @@ public class RewerdScript : MonoBehaviour
     }
     public void HandleUserEarnedReward(object sender, Reward args)
     {
-        Debug.Log("Kullanıcı ödül kazandı: " + args.Amount);
+        Debug.Log("KullanÄ±cÄ± Ã¶dÃ¼l kazandÄ±: " + args.Amount);
 
-        // Ödül verme işlemi burada yapılır
+        // Ã–dÃ¼l verme iÅŸlemi burada yapÄ±lÄ±r
         
         givereward();
        

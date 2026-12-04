@@ -1,7 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
-using UnityEditor;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
@@ -286,8 +285,8 @@ public class Back_Ground_script : MonoBehaviour
 
                     setmoney(4000);
 
-                    PlayerPrefs.SetInt("newtups", addnew + 10);
-                    addnew++;
+                    addnew += 10;
+                    PlayerPrefs.SetInt("newtups", addnew);
                     TupsT.text = addnew.ToString();
                 }
                 break;
@@ -329,11 +328,11 @@ public class Back_Ground_script : MonoBehaviour
                 if (money >= 250)
                 {
                     int energy = PlayerPrefs.GetInt("energy");
-                    if (energy<15)
+                    if (energy < 15)
                     {
                         setmoney(250);
-                        PlayerPrefs.SetInt("energy", energy + 10);
-                        energy = 20;
+                        energy += 10;
+                        PlayerPrefs.SetInt("energy", energy);
                         EnergyT.text = energy.ToString();
                     }
                    
@@ -347,8 +346,8 @@ public class Back_Ground_script : MonoBehaviour
                     if (energy < 10)
                     {
                         setmoney(400);
-                        PlayerPrefs.SetInt("energy", energy + 20);
-                        energy = 20;
+                        energy += 20;
+                        PlayerPrefs.SetInt("energy", energy);
                         EnergyT.text = energy.ToString();
                     }
                    

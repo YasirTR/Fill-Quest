@@ -309,16 +309,17 @@ public class ObjeScript : MonoBehaviour
         Vector3 endScale = Vector3.zero;
         float timeElapsed = 0f;
         while (timeElapsed < duration)
-        {            
+        {
             float t = timeElapsed / duration;
-            freezeSelector. transform.localScale = Vector3.Lerp(startScale, endScale, t);
+            freezeSelector.transform.localScale = Vector3.Lerp(startScale, endScale, t);
 
             timeElapsed += Time.deltaTime;
 
             yield return null;
         }
 
-        freezeSelector. transform.localScale = endScale;
+        freezeSelector.transform.localScale = endScale;
+        freezeSelector.SetActive(false);
     }
 
     public bool check()
@@ -388,10 +389,10 @@ public class ObjeScript : MonoBehaviour
     {
         if (isactive > 0)
         {
-           
+            Color32 baseColor = renk;
             if (isactive >= 2)
             {
-                ima.color = new Color32((byte)renk.r, (byte)renk.g, (byte)renk.b, 75);
+                ima.color = new Color32(baseColor.r, baseColor.g, baseColor.b, 75);
             }
             else if (isactive >= 1)
             {
@@ -401,12 +402,9 @@ public class ObjeScript : MonoBehaviour
                 }
                 else
                 {
-                    ima.color = new Color32((byte)renk.r, (byte)renk.g, (byte)renk.b, 150);
+                    ima.color = new Color32(baseColor.r, baseColor.g, baseColor.b, 150);
                 }
-
-
             }
-
         }
         else
         {
@@ -447,18 +445,20 @@ public class ObjeScript : MonoBehaviour
     }
     public void deinscrae()
     {
-        for (int i = 0; i< backs.Count; i++)
+        for (int i = 0; i < backs.Count; i++)
         {
-            backs[i].isactive--;
-
-
-           
-           
-
-           
+            if (backs[i] != null)
+            {
+                backs[i].isactive--;
+            }
         }
-        for (int i = 0;i< freezeBack.Count; i++)
+        for (int i = freezeBack.Count - 1; i >= 0; i--)
         {
+            if (freezeBack[i] == null)
+            {
+                freezeBack.RemoveAt(i);
+                continue;
+            }
             if (freezeBack[i].seviye == seviye)
             {
                 if (freezeBack[i].objType == TypeF.Freeze)
@@ -466,23 +466,37 @@ public class ObjeScript : MonoBehaviour
                     freezeBack[i].freezeControl--;
                     if (freezeBack[i].freezeControl <= 0)
                     {
-                        if (freezeBack[i] != null)
-                        {
-                            freezeBack[i].freezeSelector.SetActive(false);
-                            freezeBack[i].objType = TypeF.none;
-                            freezeBack[i].ScaleAnimTimed(0.5f);
-                        }
-                        else
-                        {
-                            freezeBack.RemoveAt(i);
-                        }
+                        freezeBack[i].objType = TypeF.none;
+                        freezeBack[i].StartCoroutine(freezeBack[i].ScaleAnimTimed(0.5f));
                     }
-
-
                 }
             }
         }
-      
+    }
+
+    public void RestoreOnUndo()
+    {
+        for (int i = 0; i < backs.Count; i++)
+        {
+            if (backs[i] != null)
+            {
+                backs[i].isactive++;
+            }
+        }
+        for (int i = 0; i < freezeBack.Count; i++)
+        {
+            if (freezeBack[i] != null && freezeBack[i].seviye == seviye && freezeBack[i].gameObject.activeSelf)
+            {
+                freezeBack[i].freezeControl++;
+                freezeBack[i].objType = TypeF.Freeze;
+                if (freezeBack[i].freezeSelector != null)
+                {
+                    freezeBack[i].StopAllCoroutines();
+                    freezeBack[i].freezeSelector.SetActive(true);
+                    freezeBack[i].freezeSelector.transform.localScale = Vector3.one;
+                }
+            }
+        }
     }
 
 

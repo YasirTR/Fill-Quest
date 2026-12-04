@@ -12,7 +12,7 @@ public class AdManager : MonoBehaviour
     public bool Main;
     void Start()
     {
-        // Reklam SDK’sını başlat
+        // Reklam SDKâ€™sÄ±nÄ± baÅŸlat
         MobileAds.Initialize(initStatus =>
         {
             //Debug.Log("Google Mobile Ads initialized");
@@ -33,7 +33,7 @@ public class AdManager : MonoBehaviour
         string adUnitId = "unexpected_platform";
 #endif
 
-        // Örn: 100 px sağa, 400 px yukarıda göster
+        // Ã–rn: 100 px saÄŸa, 400 px yukarÄ±da gÃ¶ster
         bannerView = new BannerView(adUnitId, AdSize.Banner,AdPosition.Bottom);
 
         AdRequest request = new AdRequest();
@@ -108,8 +108,8 @@ public class AdManager : MonoBehaviour
         {
             rewardedAd.Show((Reward reward) =>
             {
-                Debug.Log($"Kullanıcı ödül kazandı: {reward.Amount} {reward.Type}");
-                // Burada oyuncuya ödülünü verebilirsin (örn: coin += 100)
+                Debug.Log($"KullanÄ±cÄ± Ã¶dÃ¼l kazandÄ±: {reward.Amount} {reward.Type}");
+                // Burada oyuncuya Ã¶dÃ¼lÃ¼nÃ¼ verebilirsin (Ã¶rn: coin += 100)
                 if (Main)
                 {
                     mainMenu.addEnergy();

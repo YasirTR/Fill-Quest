@@ -15,7 +15,7 @@ public class GameManeger : MonoBehaviour
     public GameObject moneyAndAbality;
     public Vector2[] colors;
     public Image[] tubs;
-    bool e, sli,sli2,moneyanim,erasing,colorAnim;
+    bool e, sli,sli2,moneyanim,erasing,colorAnim,levelCompleted;
     public Color[] col;
     public GameObject bubble, trans,panel2, panel, revesebutton, background, drop;
     public bool isGuideScene;
@@ -61,8 +61,34 @@ public class GameManeger : MonoBehaviour
 
             tipsT.transform.parent.GetComponent<Button>().onClick.AddListener(() => check2());
             newtubsT.transform.parent.GetComponent<Button>().onClick.AddListener(() => addnewtups());
-            GameObject.FindGameObjectWithTag("again").GetComponent<Button>().onClick.AddListener(() => loadscene(2));
-            GameObject.Find("settings").SetActive(false);
+            GameObject againObj = GameObject.FindGameObjectWithTag("again");
+            if (againObj == null && panel != null)
+            {
+                foreach (Transform t in panel.GetComponentsInChildren<Transform>(true))
+                {
+                    if (t.CompareTag("again"))
+                    {
+                        againObj = t.gameObject;
+                        break;
+                    }
+                }
+            }
+            if (againObj != null)
+            {
+                againObj.GetComponent<Button>().onClick.AddListener(() => loadscene(2));
+            }
+            if (panel != null)
+            {
+                panel.SetActive(false);
+            }
+            else
+            {
+                GameObject settingsObj = GameObject.Find("settings");
+                if (settingsObj != null)
+                {
+                    settingsObj.SetActive(false);
+                }
+            }
             ParticalS =gameObject.GetComponent<ParticalSystemScript>();
             collectedColorR = PlayerPrefs.GetInt("colorR");
             collectedColorG = PlayerPrefs.GetInt("colorG");
@@ -84,7 +110,7 @@ public class GameManeger : MonoBehaviour
             }
             else
             {
-                drop.transform.GetChild(1).gameObject.SetActive(true);
+                drop.transform.GetChild(1).gameObject.SetActive(false);
             }
             GameObject[] dd = GameObject.FindGameObjectsWithTag("drop");
             for (int i = 0; i < dd.Length; i++)
@@ -189,50 +215,50 @@ public class GameManeger : MonoBehaviour
     public void PlayShake(RectTransform rectTransform)
     {
         Debug.Log("shake");
-        // EÐER devam eden bir sallanma varsa, objeyi anýnda orijinal merkezine geri ýþýnla/tamamla
+        // EÄžER devam eden bir sallanma varsa, objeyi anÄ±nda orijinal merkezine geri Ä±ÅŸÄ±nla/tamamla
         rectTransform.DOComplete();
 
-        // Güvenlik için öldür
+        // GÃ¼venlik iÃ§in Ã¶ldÃ¼r
         rectTransform.DOKill(true);
 
-        // Artýk objenin gerçek merkez noktasýnda olduðundan %100 eminiz
+        // ArtÄ±k objenin gerÃ§ek merkez noktasÄ±nda olduÄŸundan %100 eminiz
         float startX = rectTransform.anchoredPosition.x;
         float startY = rectTransform.anchoredPosition.y;
 
-        float offset = 15f; // Ne kadar uzaða gideceði (Piksel)
-        float duration = 0.2f; // Toplam süre
+        float offset = 15f; // Ne kadar uzaÄŸa gideceÄŸi (Piksel)
+        float duration = 0.2f; // Toplam sÃ¼re
 
-        // Sequence (Zaman çizelgesi) oluþtur
+        // Sequence (Zaman Ã§izelgesi) oluÅŸtur
         Sequence shakeSequence = DOTween.Sequence();
-        // 1. Önce sola git (-15 piksel)
+        // 1. Ã–nce sola git (-15 piksel)
         if (rectTransform.localEulerAngles.z == 0 || rectTransform.localEulerAngles.z == 180 || rectTransform.localEulerAngles.z == -180 || rectTransform.localEulerAngles.z == 360)
         {
             shakeSequence.Append(rectTransform.DOAnchorPosX(startX - offset, duration / 4f).SetEase(Ease.OutSine));
 
-            // 2. Sonra hýzla tam zýttýna, saða git (+15 piksel)
+            // 2. Sonra hÄ±zla tam zÄ±ttÄ±na, saÄŸa git (+15 piksel)
             shakeSequence.Append(rectTransform.DOAnchorPosX(startX + offset, duration / 2f).SetEase(Ease.InOutSine));
 
-            // 3. Son olarak tam merkeze (orijinal konuma) yumuþakça geri dön
+            // 3. Son olarak tam merkeze (orijinal konuma) yumuÅŸakÃ§a geri dÃ¶n
             shakeSequence.Append(rectTransform.DOAnchorPosX(startX, duration / 4f).SetEase(Ease.InSine));
         }
         else if (rectTransform.localEulerAngles.z == 90 || rectTransform.localEulerAngles.z == -90 || rectTransform.localEulerAngles.z == 270 || rectTransform.localEulerAngles.z == -270)
         {
             shakeSequence.Append(rectTransform.DOAnchorPosY(startY - offset, duration / 4f).SetEase(Ease.OutSine));
 
-            // 2. Sonra hýzla tam zýttýna, saða git (+15 piksel)
+            // 2. Sonra hÄ±zla tam zÄ±ttÄ±na, saÄŸa git (+15 piksel)
             shakeSequence.Append(rectTransform.DOAnchorPosY(startY + offset, duration / 2f).SetEase(Ease.InOutSine));
 
-            // 3. Son olarak tam merkeze (orijinal konuma) yumuþakça geri dön
+            // 3. Son olarak tam merkeze (orijinal konuma) yumuÅŸakÃ§a geri dÃ¶n
             shakeSequence.Append(rectTransform.DOAnchorPosY(startY, duration / 4f).SetEase(Ease.InSine));
         }
         else
         {
             shakeSequence.Append(rectTransform.DOAnchorPosX(startX - offset, duration / 4f).SetEase(Ease.OutSine));
 
-            // 2. Sonra hýzla tam zýttýna, saða git (+15 piksel)
+            // 2. Sonra hÄ±zla tam zÄ±ttÄ±na, saÄŸa git (+15 piksel)
             shakeSequence.Append(rectTransform.DOAnchorPosX(startX + offset, duration / 2f).SetEase(Ease.InOutSine));
 
-            // 3. Son olarak tam merkeze (orijinal konuma) yumuþakça geri dön
+            // 3. Son olarak tam merkeze (orijinal konuma) yumuÅŸakÃ§a geri dÃ¶n
             shakeSequence.Append(rectTransform.DOAnchorPosX(startX, duration / 4f).SetEase(Ease.InSine));
         }
        
@@ -271,7 +297,7 @@ public class GameManeger : MonoBehaviour
                     
                     isColorMatchAndValid = spawner.objs
                          .Any(obj =>
-                             Mathf.Approximately(obj.objcolor, arananRenk) && // 2. Rengi bizimkinin y'sine eþit mi?
+                             Mathf.Approximately(obj.objcolor, arananRenk) && // 2. Rengi bizimkinin y'sine eÅŸit mi?
                              obj.check() // 3. VE check fonksiyonu true mu?                                 
                          );
 
@@ -332,7 +358,7 @@ public class GameManeger : MonoBehaviour
         }
     }
   
-    //tip özelliði
+    //tip Ã¶zelliÄŸi
     public void check2()
     {
         bool va = false;
@@ -493,7 +519,7 @@ public class GameManeger : MonoBehaviour
     }
     public void OpenEmailClient()
     {
-        string email = "yasir@example.com"; // Buraya kendi mail adresini yaz
+        string email = "yasirsakall123@Gmail.com";
         string subject = UnityWebRequest.EscapeURL("Destek Talebi");
         string body = UnityWebRequest.EscapeURL("Merhaba, oyunla ilgili bir sorum var...");
         string mailto = $"mailto:{email}?subject={subject}&body={body}";
@@ -552,24 +578,27 @@ public class GameManeger : MonoBehaviour
     }
 
     public void reverse()
-    {              
-        if (destroyedobj.Count>0 && undo>0)
+    {
+        if (destroyedobj.Count > 0 && undo > 0)
         {
-            if (destroyedobj[destroyedobj.Count - 1].objType == ObjeScript.TypeF.doubleColor)
+            ObjeScript restoredObj = destroyedobj[destroyedobj.Count - 1];
+            if (restoredObj.objType == ObjeScript.TypeF.doubleColor)
             {
-                for (int i = 0; i < colors.Length; i++)
+                bool undone = false;
+                for (int i = 0; i < colors.Length && !undone; i++)
                 {
                     if (colors[i].y == destroyedobjcolor[destroyedobj.Count - 1])
                     {
                         for (int j = 0; j < colors.Length; j++)
                         {
-                            if (colors[j].y == destroyedobjcolor2[destroyedobj.Count - 1])
+                            if (i != j && colors[j].y == destroyedobjcolor2[destroyedobj.Count - 1])
                             {
                                 colors[i].x--;
                                 colors[j].x--;
-                                destroyedobj[destroyedobj.Count - 1].gameObject.SetActive(true);
+                                restoredObj.gameObject.SetActive(true);
+                                restoredObj.RestoreOnUndo();
                                 destroyedobjcolor.RemoveAt(destroyedobj.Count - 1);
-                                destroyedobjcolor2.RemoveAt(destroyedobj.Count - 1);
+                                destroyedobjcolor2.RemoveAt(destroyedobjcolor2.Count - 1);
                                 destroyedobj.RemoveAt(destroyedobj.Count - 1);
                                 alive++;
                                 undo--;
@@ -586,12 +615,16 @@ public class GameManeger : MonoBehaviour
                                     colors[j].y = 0;
                                 }
                                 StartCoroutine(FillTubAnim(i));
+                                StartCoroutine(FillTubAnim(j));
+                                undone = true;
                                 break;
-
                             }
                         }
-
                     }
+                }
+                if (undone)
+                {
+                    Invoke("aa", 0.05f);
                 }
             }
             else
@@ -601,8 +634,10 @@ public class GameManeger : MonoBehaviour
                     if (colors[i].y == destroyedobjcolor[destroyedobj.Count - 1])
                     {
                         colors[i].x--;
-                        destroyedobj[destroyedobj.Count - 1].gameObject.SetActive(true);
+                        restoredObj.gameObject.SetActive(true);
+                        restoredObj.RestoreOnUndo();
                         destroyedobjcolor.RemoveAt(destroyedobj.Count - 1);
+                        destroyedobjcolor2.RemoveAt(destroyedobjcolor2.Count - 1);
                         destroyedobj.RemoveAt(destroyedobj.Count - 1);
                         alive++;
                         undo--;
@@ -615,18 +650,16 @@ public class GameManeger : MonoBehaviour
                         }
                         StartCoroutine(FillTubAnim(i));
                         break;
-
                     }
                 }
                 Invoke("aa", 0.05f);
             }
-           
-            
-        }        
+        }
         settubs();
         if (panel2.activeSelf)
         {
             panel2.SetActive(false);
+            levelCompleted = false;
         }
     }
     void aa()
@@ -732,13 +765,14 @@ public class GameManeger : MonoBehaviour
             revesebutton.GetComponent<Button>().interactable = true;
 
         }
-        if (alive <= 0 && !isGuideScene)
+        if (alive <= 0 && !isGuideScene && !levelCompleted)
         {
-
+            levelCompleted = true;
+            if (NS != null)
+            {
+                NS.win = true;
+            }
             panel2.SetActive(true);
-            int a = PlayerPrefs.GetInt("money");
-            PlayerPrefs.SetInt("money", a + 10);
-
         }
       
         if (Input.GetKeyDown(KeyCode.Escape))
@@ -777,22 +811,22 @@ public class GameManeger : MonoBehaviour
 
         yield return currentTub.DOFillAmount(targetFill, 0.15f).SetEase(Ease.OutQuad).WaitForCompletion();
 
-        // 2. TÜP DOLDUYSA (PATLAMA VE SIFIRLANMA EFEKTÝ)
+        // 2. TÃœP DOLDUYSA (PATLAMA VE SIFIRLANMA EFEKTÄ°)
         if (colors[index].x >= colcounts)
         {
             
             Sequence explosionSeq = DOTween.Sequence();
 
-            // AÞAMA 1: Þiþme (Anticipation) - Tüp 0.15 saniyede yaylanarak %20 büyür
+            // AÅžAMA 1: ÅžiÅŸme (Anticipation) - TÃ¼p 0.15 saniyede yaylanarak %20 bÃ¼yÃ¼r
             explosionSeq.Append(tubTransform.DOScale(new Vector3(.85f, .75f, 1f), 0.2f).SetEase(Ease.OutBack));
 
-            // AÞAMA 2: Patlama (Climax) - Hýzla orijinal boyuta darbe alarak döner
+            // AÅžAMA 2: Patlama (Climax) - HÄ±zla orijinal boyuta darbe alarak dÃ¶ner
             explosionSeq.Append(tubTransform.DOScale(new Vector3(.5f, .5f, 1f), 0.12f).SetEase(Ease.OutBack));
 
-            // Bu þiþme-inme animasyonunun bitmesini bekliyoruz
+            // Bu ÅŸiÅŸme-inme animasyonunun bitmesini bekliyoruz
             yield return explosionSeq.WaitForCompletion();
 
-            // AÞAMA 3: Partikül Efekti ve Mantýksal Ýþlemler (Senin kodunla birebir ayný)
+            // AÅžAMA 3: PartikÃ¼l Efekti ve MantÄ±ksal Ä°ÅŸlemler (Senin kodunla birebir aynÄ±)
             ParticleSystem ps = tubTransform.GetChild(0).GetChild(0).GetChild(0).GetComponent<ParticleSystem>();
             var main = ps.main;
             main.startColor = col[index];
@@ -801,13 +835,13 @@ public class GameManeger : MonoBehaviour
 
             AddCollectinColor((int)colors[index].y);
 
-            // AÞAMA 4: Deðerleri ve UI'ý Sýfýrla
+            // AÅžAMA 4: DeÄŸerleri ve UI'Ä± SÄ±fÄ±rla
             colors[index].x = 0;
             colors[index].y = 0;
             currentTub.fillAmount = 0;
         }
 
-        // Tüm iþlemler ve animasyonlar bittikten sonra state'i güncelle
+        // TÃ¼m iÅŸlemler ve animasyonlar bittikten sonra state'i gÃ¼ncelle
         settubs();
     }
     public void AddCollectinColor(int color)
@@ -856,8 +890,8 @@ public class GameManeger : MonoBehaviour
                 break;
             case 5:
                 collectedColorG++;
-                collectingColorGT.text = collectedColorB.ToString();
-                PlayerPrefs.SetInt("colorB", collectedColorB);
+                collectingColorGT.text = collectedColorG.ToString();
+                PlayerPrefs.SetInt("colorG", collectedColorG);
                 colorAnim = true;
                 renk1.a = 1f;
                 break;
@@ -939,7 +973,7 @@ public class GameManeger : MonoBehaviour
                 collectingColorRT.text = collectedColorR.ToString();
                 collectingColorBT.text = collectedColorB.ToString();
                 PlayerPrefs.SetInt("colorR", collectedColorR);
-                PlayerPrefs.SetInt("colorG", collectedColorG);
+                PlayerPrefs.SetInt("colorB", collectedColorB);
                 colorAnim = true;
                 renk1.a = 1f;
                 break;
@@ -1045,6 +1079,7 @@ public class GameManeger : MonoBehaviour
                                 bubble.SetActive(true);
                                 destroyedobj.Clear();
                                 destroyedobjcolor.Clear();
+                                destroyedobjcolor2.Clear();
                                 e2 = true;
                                 tubs[i].transform.GetChild(0).GetChild(0).gameObject.SetActive(true);
                                 fivegold++;
@@ -1117,6 +1152,7 @@ public class GameManeger : MonoBehaviour
                     alive--;
                     destroyedobj.Clear();
                     destroyedobjcolor.Clear();
+                    destroyedobjcolor2.Clear();
                     
                     e= true;
                     obj.GetComponent<ObjeScript>().deinscrae();
@@ -1175,6 +1211,7 @@ public class GameManeger : MonoBehaviour
                         alive--;
                         destroyedobj.Clear();
                         destroyedobjcolor.Clear();
+                        destroyedobjcolor2.Clear();
                        
                         e = true;
                         obj.GetComponent<ObjeScript>().deinscrae();

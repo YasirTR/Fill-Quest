@@ -58,7 +58,7 @@ public class GalaryScript : MonoBehaviour
         }
         
 
-        // 1. Veri nesnesini JSON dizesine çevir
+        // 1. Veri nesnesini JSON dizesine Ã§evir
         string json = JsonUtility.ToJson(dataToSave);
 
         // 2. JSON dizesini dosyaya yaz
@@ -73,17 +73,17 @@ public class GalaryScript : MonoBehaviour
             // 1. Dosyadan JSON dizesini oku
             string json = File.ReadAllText(savePath);
 
-            // 2. JSON dizesini GameData nesnesine çevir
+            // 2. JSON dizesini GameData nesnesine Ã§evir
             GameData loadedData = JsonUtility.FromJson<GameData>(json);
             neededColorR = loadedData.R;
             neededColorG = loadedData.G;
             neededColorB = loadedData.B;
-            Debug.Log("Veri yüklendi.");
+            Debug.Log("Veri yÃ¼klendi.");
         }
         else
         {
-            Debug.LogWarning("Kayýt dosyasý bulunamadý. Yeni veri oluþturuluyor.");
-            // Kayýt yoksa yeni boþ bir GameData nesnesi döndür
+            Debug.LogWarning("KayÄ±t dosyasÄ± bulunamadÄ±. Yeni veri oluÅŸturuluyor.");
+            // KayÄ±t yoksa yeni boÅŸ bir GameData nesnesi dÃ¶ndÃ¼r
         }
     }
 
