@@ -26,7 +26,14 @@ public class ObjeScript : MonoBehaviour
 
     private void Awake()
     {
-       
+        if (gm == null)
+        {
+            gm = FindFirstObjectByType<GameManeger>();
+        }
+        if (spawner == null)
+        {
+            spawner = FindFirstObjectByType<Spawner>();
+        }
     }
     void Start()
     {
